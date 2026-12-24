@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, Settings } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import background from "@/assets/notifications-background.png.asset.json";
+import { Button } from "@/components/ui/button";
+import { deleteAllNotifications, markAllRead } from "@/lib/notification-actions";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -27,6 +29,10 @@ const notices = [
 function Index() {
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<(typeof notices)[number] | null>(null);
+  const [items, setItems] = useState(notices);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [status, setStatus] = useState("");
   useEffect(() => setReady(true), []);
   return (
     <main className="notification-page">
@@ -36,16 +42,24 @@ function Index() {
           <header className="screen-header">
             <button className="round-control" aria-label="Go back" onClick={() => { if (window.history.length > 1) window.history.back(); }}><ChevronLeft /></button>
             <h1>Notifications</h1>
-            <Dialog>
+            <Dialog open={settingsOpen} onOpenChange={(open) => { setSettingsOpen(open); if (!open) setConfirmDelete(false); }}>
               <DialogTrigger asChild><button className="round-control" aria-label="Notification settings" disabled={!ready}><Settings fill="currentColor" /></button></DialogTrigger>
               <DialogContent className="notice-dialog">
-                <DialogTitle>Notification settings</DialogTitle>
-                <DialogDescription>You're viewing a preview of your notification center. Live notification preferences are not connected yet.</DialogDescription>
+                <DialogTitle>{confirmDelete ? "Delete all notifications?" : "Notification settings"}</DialogTitle>
+                <DialogDescription>{confirmDelete ? "All notifications will be removed from this list. This cannot be undone during this visit." : "Manage all your notifications."}</DialogDescription>
+                {confirmDelete ? <>
+                  <Button variant="destructive" onClick={() => { setItems(deleteAllNotifications); setSelected(null); setSettingsOpen(false); setConfirmDelete(false); setStatus("All notifications deleted"); }}>Delete all</Button>
+                  <Button variant="outline" onClick={() => setConfirmDelete(false)}>Cancel</Button>
+                </> : <>
+                  <Button disabled={!items.some((item) => item.unread)} onClick={() => { setItems(markAllRead); setSettingsOpen(false); setStatus("All notifications marked as read"); }}>Mark all as read</Button>
+                  <Button variant="destructive" disabled={items.length === 0} onClick={() => setConfirmDelete(true)}>Delete all</Button>
+                  <Button variant="outline" onClick={() => setSettingsOpen(false)}>Done</Button>
+                </>}
               </DialogContent>
             </Dialog>
           </header>
           <section className="notification-list" aria-label="Notifications">
-            {notices.map((notice) => (
+            {items.map((notice) => (
               <button className={`notification-card ${notice.second ? "two-line" : "one-line"}`} key={notice.title} onClick={() => setSelected(notice)} aria-label={`View ${notice.title}`}>
                 <span className={`notice-icon ${notice.kind}`} aria-hidden="true">{notice.icon}{notice.kind === "security" && <span className="shield-check">✓</span>}</span>
                 <span className="gold-rule" aria-hidden="true" />
@@ -56,10 +70,11 @@ function Index() {
             ))}
           </section>
           <footer className="list-footer"><div className="end-ornament" aria-hidden="true"><span /><i /><span /></div><p>No more notifications</p></footer>
+          <p role="status" className="text-center text-sm text-muted-foreground mt-4">{status}</p>
         </div>
       </div>
       <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
-        <DialogContent className="notice-dialog"><DialogTitle>{selected?.title}</DialogTitle><DialogDescription>{selected?.text} {selected?.second}</DialogDescription><p className="text-sm text-muted-foreground">{selected?.time}</p></DialogContent>
+        <DialogContent className="notice-dialog"><DialogTitle>{selected?.title}</DialogTitle><DialogDescription>{selected?.text} {selected?.second}</DialogDescription><p className="text-sm text-muted-foreground">{selected?.time}</p><Button variant="outline" onClick={() => setSelected(null)}>Done</Button></DialogContent>
       </Dialog>
     </main>
   );
