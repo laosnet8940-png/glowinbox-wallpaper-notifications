@@ -156,3 +156,65 @@
     color: var(--color-foreground);
   }
 }
+
+/* Navy, electric blue and gold notification theme. */
+:root {
+  --background: oklch(0.15 0.07 264);
+  --foreground: oklch(0.98 0.01 270);
+  --card: oklch(0.2 0.095 264);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.58 0.25 263);
+  --primary-foreground: var(--foreground);
+  --muted-foreground: oklch(0.78 0.065 274);
+  --accent: oklch(0.29 0.13 265);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.53 0.23 263);
+  --ring: oklch(0.73 0.16 235);
+  --notice-cyan: oklch(0.76 0.16 231);
+  --notice-gold: oklch(0.88 0.19 91);
+  --notice-amber: oklch(0.65 0.18 57);
+  --notice-dark: oklch(0.14 0.065 266);
+  --notice-blue: oklch(0.26 0.15 265);
+  --notice-violet: oklch(0.65 0.16 274);
+}
+
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+.notification-page { min-height: 100svh; background: var(--background); }
+.notification-screen { position: relative; container-type: inline-size; width: 100%; max-width: 768px; margin-inline: auto; overflow: hidden; }
+.page-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.screen-content { position: relative; min-height: max(100svh, 150cqw); padding: 2.5cqw 3cqw 30cqw; }
+.screen-header { display: grid; grid-template-columns: 7.8cqw 1fr 7.8cqw; align-items: center; margin-bottom: 5.3cqw; }
+.screen-header h1 { text-align: center; margin: 0; font-size: 5cqw; font-weight: 700; line-height: 1.5; letter-spacing: -0.07cqw; }
+.round-control { width: 7.8cqw; height: 7.8cqw; display: grid; place-items: center; cursor: pointer; color: var(--foreground); border: 0.38cqw solid transparent; border-radius: 50%; background: linear-gradient(135deg, var(--notice-blue), var(--notice-dark)) padding-box, conic-gradient(from 25deg, var(--primary), var(--notice-cyan), var(--primary), var(--notice-blue), var(--notice-cyan), var(--primary)) border-box; }
+.round-control svg { width: 4.8cqw; height: 4.8cqw; stroke-width: 3; }
+.round-control:last-child svg { width: 4.4cqw; height: 4.4cqw; stroke: var(--background); stroke-width: 1.6; }
+.notification-list { display: grid; gap: 1.25cqw; }
+.notification-card { position: relative; display: grid; grid-template-columns: 10.4cqw 0.4cqw minmax(0, 1fr); align-items: center; column-gap: 3.3cqw; width: 100%; text-align: left; padding: 1.7cqw 2.4cqw 1.7cqw 4cqw; border: 0.39cqw solid transparent; border-radius: 3.25cqw; color: var(--foreground); background: linear-gradient(115deg, var(--notice-dark), var(--notice-blue) 130%) padding-box, conic-gradient(from 0deg, var(--primary) 0deg, var(--notice-cyan) 70deg, var(--primary) 130deg, var(--primary) 180deg, var(--notice-violet) 248deg, var(--notice-gold) 280deg, var(--notice-gold) 310deg, var(--primary) 360deg) border-box; box-shadow: inset 0 0 2.5cqw color-mix(in oklch, var(--primary) 16%, transparent); cursor: pointer; }
+.notification-card::before { content: ""; position: absolute; pointer-events: none; left: -0.35cqw; top: -0.35cqw; width: 9cqw; height: 9cqw; border-left: 0.4cqw solid var(--notice-gold); border-top: 0.4cqw solid var(--notice-gold); border-radius: 3.25cqw 0 0 0; filter: drop-shadow(0 0 0.7cqw var(--notice-gold)) drop-shadow(0 0 0.8cqw var(--notice-amber)); mask-image: linear-gradient(135deg, var(--foreground) 25%, transparent 73%); }
+.two-line { min-height: 16cqw; }
+.one-line { min-height: 14.6cqw; }
+.notice-icon { position: relative; display: grid; place-items: center; width: 10.4cqw; height: 10.4cqw; border-radius: 50%; font-size: 7.8cqw; line-height: 1; background: linear-gradient(135deg, var(--notice-blue), var(--background)); box-shadow: inset 0 0.2cqw 0.4cqw var(--primary); }
+.gold-rule { height: 8.6cqw; background: linear-gradient(var(--notice-gold), var(--notice-amber)); }
+.one-line .gold-rule { height: 7.2cqw; }
+.notice-copy { display: block; min-width: 0; }
+.notice-title { display: block; font-size: 3.15cqw; font-weight: 600; line-height: 1.2; margin-bottom: 0.85cqw; }
+.notice-description { display: block; font-size: 2.66cqw; line-height: 1.2; color: var(--muted-foreground); letter-spacing: -0.035cqw; }
+.notice-time { position: absolute; right: 2.8cqw; top: 2.65cqw; color: var(--muted-foreground); font-size: 2.48cqw; white-space: nowrap; }
+.notification-card:has(.unread-dot) .notice-time { right: 5.8cqw; }
+.unread-dot { position: absolute; right: 2.1cqw; top: 3.1cqw; width: 2cqw; height: 2cqw; border-radius: 50%; background: linear-gradient(145deg, var(--foreground), var(--notice-cyan) 30%, var(--primary)); }
+.information { background: linear-gradient(145deg, var(--notice-cyan), var(--primary) 75%); color: var(--foreground); font-family: Georgia, serif; font-weight: 700; font-size: 8.9cqw; }
+.security { font-size: 9.1cqw; }
+.shield-check { position: absolute; top: 3.1cqw; font-family: Arial, sans-serif; font-weight: 900; font-size: 4.5cqw; color: var(--primary); }
+.list-footer { margin: 6cqw auto 0; width: 72%; text-align: center; color: var(--muted-foreground); }
+.end-ornament { display: flex; align-items: center; gap: 2cqw; }
+.end-ornament span { height: 0.35cqw; flex: 1; background: linear-gradient(90deg, transparent, var(--notice-amber), var(--notice-gold)); }
+.end-ornament span:last-child { transform: rotate(180deg); }
+.end-ornament i { width: 2.55cqw; height: 2.55cqw; transform: rotate(45deg); background: linear-gradient(135deg, var(--foreground), var(--notice-gold) 40%, var(--notice-amber)); box-shadow: 0 0 2cqw color-mix(in oklch, var(--notice-gold) 25%, transparent); }
+.list-footer p { margin: 1.9cqw 0 0; font-size: 3.1cqw; }
+.notice-dialog { border-radius: 20px; width: calc(100% - 40px); background: var(--card); border-color: var(--primary); color: var(--foreground); }
+.notice-dialog p { color: var(--muted-foreground); }
+button:focus-visible { outline: 2px solid var(--notice-gold); outline-offset: 4px; }
+@media (hover: hover) { .notification-card:hover { filter: brightness(1.13); } }
+@media (max-width: 480px) { .screen-header h1 { font-size: 5.3cqw; } .notice-title { font-size: 3.3cqw; } }

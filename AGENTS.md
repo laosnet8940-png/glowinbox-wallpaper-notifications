@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Use the existing TanStack Start file-based routes for this web app, with shared visual tokens in src/styles.css, to keep the notification screen server-rendered and consistent.
