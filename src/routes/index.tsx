@@ -44,7 +44,7 @@ function Index() {
             <h1>Notifications</h1>
             <Dialog open={settingsOpen} onOpenChange={(open) => { setSettingsOpen(open); if (!open) setConfirmDelete(false); }}>
               <DialogTrigger asChild><button className="round-control" aria-label="Notification settings" disabled={!ready}><Settings fill="currentColor" /></button></DialogTrigger>
-              <DialogContent className="notice-dialog">
+              <DialogContent className="notice-dialog settings-dialog">
                 <DialogTitle>{confirmDelete ? "Delete all notifications?" : "Notification settings"}</DialogTitle>
                 <DialogDescription>{confirmDelete ? "All notifications will be removed from this list. This cannot be undone during this visit." : "Manage all your notifications."}</DialogDescription>
                 {confirmDelete ? <>
